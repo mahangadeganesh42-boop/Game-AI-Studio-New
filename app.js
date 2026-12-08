@@ -38,3 +38,4 @@ function createProject() {
   message.textContent =
     "Project saved successfully! Total saved projects: " + projects.length;
 }
+document.getElementById("message").textContent = "JavaScript Loaded Successfully!";
