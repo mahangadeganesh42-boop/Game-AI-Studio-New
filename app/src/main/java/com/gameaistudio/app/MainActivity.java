@@ -12,10 +12,11 @@ import android.webkit.JavascriptInterface;
 import com.google.firebase.FirebaseApp;
 import com.google.firebase.appcheck.FirebaseAppCheck;
 import com.google.firebase.appcheck.debug.DebugAppCheckProviderFactory;
+
 import com.google.firebase.ai.FirebaseAI;
-import com.google.firebase.ai.type.GenerativeBackend;
 import com.google.firebase.ai.GenerativeModel;
 import com.google.firebase.ai.java.GenerativeModelFutures;
+import com.google.firebase.ai.type.GenerativeBackend;
 import com.google.firebase.ai.type.Content;
 import com.google.firebase.ai.type.GenerateContentResponse;
 
@@ -46,7 +47,8 @@ public class MainActivity extends Activity {
         }
 
         GenerativeModel firebaseModel =
-                FirebaseAI.getInstance(GenerativeBackend.googleAI())
+                FirebaseAI.getInstance(
+                        GenerativeBackend.googleAI())
                         .generativeModel("gemini-4-hydrogen");
 
         geminiModel = GenerativeModelFutures.from(firebaseModel);
@@ -85,13 +87,17 @@ public class MainActivity extends Activity {
             ListenableFuture<GenerateContentResponse> response =
                     geminiModel.generateContent(content);
 
-            Futures.addCallback(response,
+            Futures.addCallback(
+                    response,
                     new FutureCallback<GenerateContentResponse>() {
 
                 @Override
                 public void onSuccess(GenerateContentResponse result) {
-         String answer = result.getText();
-     if (answer == null) answer = "";
+
+                    final String answer =
+                            result.getText() == null
+                                    ? ""
+                                    : result.getText();
 
                     runOnUiThread(() -> {
                         webView.evaluateJavascript(
@@ -111,11 +117,14 @@ public class MainActivity extends Activity {
     }
 
     private void sendError(String error) {
+
         runOnUiThread(() -> {
             webView.evaluateJavascript(
                     "window.onGeminiError(" +
                     JSONObject.quote(
-                            error == null ? "Unknown error" : error
+                            error == null
+                                    ? "Unknown error"
+                                    : error
                     ) + ");",
                     null);
         });
