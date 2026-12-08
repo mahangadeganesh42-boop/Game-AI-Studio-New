@@ -1,0 +1,146 @@
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #101323;
+  color: #ffffff;
+  min-height: 100vh;
+}
+
+.header {
+  text-align: center;
+  padding: 25px 15px;
+  background: linear-gradient(135deg, #242b55, #512da8);
+  border-bottom: 2px solid #6655ff;
+}
+
+.header h1 {
+  font-size: 28px;
+  margin-bottom: 10px;
+}
+
+.header p {
+  color: #d8d9ff;
+  font-size: 15px;
+}
+
+.container {
+  width: 100%;
+  max-width: 900px;
+  margin: auto;
+  padding: 20px;
+}
+
+.welcome {
+  text-align: center;
+  padding: 25px 10px;
+}
+
+.welcome h2 {
+  font-size: 23px;
+  margin-bottom: 10px;
+  color: #a99aff;
+}
+
+.welcome p {
+  color: #c4c6d8;
+}
+
+.tools {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 20px 0;
+}
+
+button {
+  border: 1px solid #6555c9;
+  border-radius: 12px;
+  background: #252b48;
+  color: white;
+  padding: 15px 10px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  min-height: 55px;
+  transition: 0.2s;
+}
+
+button:active {
+  background: #5140b0;
+  transform: scale(0.97);
+}
+
+.workspace {
+  background: #1b2038;
+  border: 1px solid #414a75;
+  border-radius: 16px;
+  padding: 20px;
+  margin-top: 20px;
+}
+
+.workspace h2 {
+  color: #a99aff;
+  margin-bottom: 15px;
+}
+
+textarea {
+  width: 100%;
+  min-height: 130px;
+  resize: vertical;
+  border: 1px solid #565f91;
+  border-radius: 10px;
+  background: #101323;
+  color: white;
+  padding: 15px;
+  font-size: 16px;
+  outline: none;
+  margin: 10px 0;
+}
+
+textarea:focus {
+  border-color: #9b85ff;
+}
+
+.create {
+  width: 100%;
+  background: linear-gradient(135deg, #6745dc, #a04de0);
+  border: none;
+  margin: 10px 0;
+}
+
+#message {
+  color: #c6c8e0;
+  margin-top: 12px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+#snakeCanvas {
+  display: block;
+  margin: 15px auto;
+  width: 300px;
+  height: 300px;
+  max-width: 100%;
+  touch-action: none;
+}
+
+@media (max-width: 400px) {
+  .container {
+    padding: 12px;
+  }
+
+  .header h1 {
+    font-size: 23px;
+  }
+
+  button {
+    font-size: 13px;
+    padding: 12px 7px;
+  }
+}
