@@ -186,7 +186,8 @@ document.addEventListener("keydown", event => {
     event.preventDefault();
     snakeMove(keys[event.key]);
   }
-});window.addEventListener("load", function() {
+});
+window.addEventListener("load", function() {
   document.getElementById("message").textContent =
     "JavaScript Loaded Successfully!";
 });
