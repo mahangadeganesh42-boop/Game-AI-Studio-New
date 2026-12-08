@@ -1,6 +1,4 @@
 
-// GAME AI STUDIO - Main JavaScript
-
 function openTool(toolName) {
   const title = document.getElementById("toolTitle");
   const message = document.getElementById("message");
@@ -96,98 +94,5 @@ function startSnakeGame() {
 
   drawSnake();
 
-  snakeTimer = setInterval(moveSnake, 160);
-}
-
-function snakeMove(direction) {
-  const opposite = {
-    UP: "DOWN",
-    DOWN: "UP",
-    LEFT: "RIGHT",
-    RIGHT: "LEFT"
-  };
-
-  if (opposite[direction] !== snakeDirection) {
-    snakeDirection = direction;
-  }
-}
-
-function moveSnake() {
-  if (snakeGameOver) return;
-
-  const head = {...snake[0]};
-
-  if (snakeDirection === "UP") head.y--;
-  if (snakeDirection === "DOWN") head.y++;
-  if (snakeDirection === "LEFT") head.x--;
-  if (snakeDirection === "RIGHT") head.x++;
-
-  if (
-    head.x < 0 || head.x >= 15 ||
-    head.y < 0 || head.y >= 15 ||
-    snake.some(part => part.x === head.x && part.y === head.y)
-  ) {
-    snakeGameOver = true;
-    clearInterval(snakeTimer);
-    document.getElementById("snakeMessage").textContent =
-      "Game Over! Press Restart to play again.";
-    return;
-  }
-
-  snake.unshift(head);
-
-  if (head.x === food.x && head.y === food.y) {
-    snakeScore += 10;
-    document.getElementById("snakeScore").textContent =
-      "Score: " + snakeScore;
-
-    food = {
-      x: Math.floor(Math.random() * 15),
-      y: Math.floor(Math.random() * 15)
-    };
-  } else {
-    snake.pop();
-  }
-
-  drawSnake();
-}
-
-function drawSnake() {
-  const canvas = document.getElementById("snakeCanvas");
-  if (!canvas) return;
-
-  const ctx = canvas.getContext("2d");
-  const size = 20;
-
-  ctx.clearRect(0, 0, 300, 300);
-
-  ctx.fillStyle = "#101323";
-  ctx.fillRect(0, 0, 300, 300);
-
-  ctx.fillStyle = "#ff5252";
-  ctx.fillRect(food.x * size, food.y * size, size - 2, size - 2);
-
-  ctx.fillStyle = "#39e879";
-
-  snake.forEach(part => {
-    ctx.fillRect(part.x * size, part.y * size, size - 2, size - 2);
-  });
-}
-
-document.addEventListener("keydown", event => {
-  const keys = {
-    ArrowUp: "UP",
-    ArrowDown: "DOWN",
-    ArrowLeft: "LEFT",
-    ArrowRight: "RIGHT"
-  };
-
-  if (keys[event.key]) {
-    event.preventDefault();
-    snakeMove(keys[event.key]);
-  }
-});
-window.addEventListener("load", function() {
-  document.getElementById("message").textContent =
-    "JavaScript Loaded Successfully!";
+  snakeTimer = setInterval(moveSnake, 160
 });
