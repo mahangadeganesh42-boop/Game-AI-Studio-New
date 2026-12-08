@@ -1,0 +1,17 @@
+
+{
+  "name": "GAME AI STUDIO",
+  "short_name": "Game AI",
+  "description": "AI powered 2D and 3D Game Creation Studio",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#101323",
+  "theme_color": "#101323",
+  "categories": [
+    "games",
+    "graphics",
+    "productivity"
+  ]
+}
