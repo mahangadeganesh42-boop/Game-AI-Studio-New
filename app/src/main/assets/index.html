@@ -1,0 +1,42 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101323">
+  <title>GAME AI STUDIO</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <h1>🎮 GAME AI STUDIO</h1>
+    <p>Create your own games with AI</p>
+  </header>
+
+  <main class="container">
+    <section class="welcome">
+      <h2>Welcome to Game AI Studio</h2>
+      <p>Your creative game development workspace.</p>
+    </section>
+
+    <section class="tools">
+      <button onclick="openTool('AI Game Creator')">🤖 AI Game Creator</button>
+      <button onclick="openTool('2D Game Studio')">🎨 2D Game Studio</button>
+      <button onclick="openTool('3D Game Studio')">🌎 3D Game Studio</button>
+      <button onclick="openTool('AI Image Generator')">🖼️ AI Image Generator</button>
+      <button onclick="openTool('Image Editor')">✏️ Image Editor</button>
+      <button onclick="openTool('Animation Studio')">🎬 Animation Studio</button>
+    </section>
+
+    <section class="workspace">
+      <h2 id="toolTitle">Your Workspace</h2>
+      <textarea id="prompt" placeholder="Describe the game you want to create..."></textarea>
+      <button class="create" onclick="createProject()">Create Project</button>
+      <p id="message">Choose a tool to get started.</p>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
