@@ -7,7 +7,9 @@ plugins {
 android {
     namespace 'com.gameaistudio.app'
     compileSdk 35
-
+    buildFeatures {
+        buildConfig true
+    }
     defaultConfig {
         applicationId 'com.gameaistudio.app'
         minSdk 24
