@@ -1,0 +1,119 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #101323;
+  color: white;
+  min-height: 100vh;
+}
+
+.header {
+  text-align: center;
+  padding: 30px 15px;
+  background: linear-gradient(135deg, #252b52, #11172e);
+  border-bottom: 2px solid #454d85;
+}
+
+.header h1 {
+  font-size: 28px;
+  color: #65d9ff;
+  margin-bottom: 10px;
+}
+
+.header p {
+  color: #c5cce9;
+}
+
+.container {
+  width: 92%;
+  max-width: 900px;
+  margin: 25px auto;
+}
+
+.welcome {
+  padding: 22px;
+  background: #1b2240;
+  border-radius: 15px;
+  margin-bottom: 22px;
+}
+
+.welcome h2 {
+  color: #65d9ff;
+  margin-bottom: 10px;
+}
+
+.tools {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-bottom: 25px;
+}
+
+.tools button,
+.create {
+  border: 1px solid #4c5c91;
+  border-radius: 12px;
+  padding: 17px 10px;
+  background: #252e53;
+  color: white;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.tools button:active,
+.create:active {
+  transform: scale(0.97);
+}
+
+.workspace {
+  background: #1b2240;
+  border-radius: 15px;
+  padding: 20px;
+}
+
+.workspace h2 {
+  color: #65d9ff;
+  margin-bottom: 15px;
+}
+
+textarea {
+  width: 100%;
+  min-height: 130px;
+  padding: 15px;
+  border-radius: 10px;
+  border: 1px solid #4c5c91;
+  background: #101323;
+  color: white;
+  font-size: 15px;
+  resize: vertical;
+}
+
+.create {
+  width: 100%;
+  margin-top: 15px;
+  background: #087fc2;
+  border: none;
+}
+
+#message {
+  color: #b7c9ed;
+  margin-top: 15px;
+  line-height: 1.5;
+}
+
+@media (max-width: 450px) {
+  .header h1 {
+    font-size: 23px;
+  }
+
+  .tools button {
+    font-size: 13px;
+    padding: 15px 6px;
+  }
+}
