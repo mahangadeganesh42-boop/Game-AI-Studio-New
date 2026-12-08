@@ -1,6 +1,7 @@
 
 plugins {
     id 'com.android.application'
+    id 'com.google.gms.google-services'
 }
 
 android {
@@ -9,7 +10,7 @@ android {
 
     defaultConfig {
         applicationId 'com.gameaistudio.app'
-        minSdk 23
+        minSdk 24
         targetSdk 35
         versionCode 1
         versionName '1.0'
@@ -19,4 +20,14 @@ android {
         sourceCompatibility JavaVersion.VERSION_17
         targetCompatibility JavaVersion.VERSION_17
     }
+}
+
+dependencies {
+    implementation(platform('com.google.firebase:firebase-bom:35.2.0'))
+
+    implementation('com.google.firebase:firebase-ai')
+    implementation('com.google.firebase:firebase-appcheck-debug')
+
+    implementation('com.google.guava:guava:31.0.1-android')
+    implementation('org.reactivestreams:reactive-streams:1.0.4')
 }
